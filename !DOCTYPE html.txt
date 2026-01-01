@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bonne Année</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffcc00, #ff6699);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: 3em;
+    }
+    .names {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+    }
+    .citation {
+      font-size: 1.1em;
+      font-style: italic;
+      margin-top: 20px;
+      opacity: 0.9;
+    }
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      color: #333;
+    }
+
+    /* Effet de neige */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Musique -->
+  <audio id="musique" autoplay loop>
+    <source src="https://drive.google.com/uc?export=download&id=1Ssn2nh3Wu7cdp2XT6t3wNGjcwjmLV0uR" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>🎉 Bonne Année 🎉</h1>
+
+    <div class="names">Alain et Catherine</div>
+
+    <p>vous souhaitent une merveilleuse année pleine de joie, de santé et de bonheur.</p>
+
+    <!-- Votre vraie photo -->
+    <img src="attachments/3MZ4oHqCEJa9WMypmRuBb.jpeg" alt="Photo Alain et Catherine">
+
+    <div class="citation">
+      « Le bonheur est la plus grande des conquêtes, celle qu'on fait contre le destin qui nous est imposé. »<br>
+      — Albert Camus
+    </div>
+
+    <button onclick="document.getElementById('musique').play()">Relancer la musique</button>
+  </div>
+
+  <!-- Génération des flocons -->
+  <script>
+    const snowCount = 50;
+    for (let i = 0; i < snowCount; i++) {
+      let snow = document.createElement("div");
+      snow.className = "snowflake";
+      snow.innerHTML = "❄";
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.animationDuration = 5 + Math.random() * 10 + "s";
+      snow.style.fontSize = 10 + Math.random() * 20 + "px";
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
